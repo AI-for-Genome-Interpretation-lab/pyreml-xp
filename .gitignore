@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Notebooks (outputs may contain data)
+*.ipynb
+
+# ALSPAC outputs: individual-level data, never publish
+alspac_results/
+
+# Data and results
+*.pkl
+*.csv
+*.parquet
+*.npy
+*.npz
+*.json
+*.txt
+*.dat
+*.log
+
+# Figures
+*.png
+*.pdf
+*.svg
+
+# WOMBAT binary and working directories
+wombat
+wombat_files*/
+bench_spatial/

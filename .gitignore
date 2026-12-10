@@ -6,19 +6,14 @@ __pycache__/
 # Notebooks (outputs may contain data)
 *.ipynb
 
-# ALSPAC outputs: individual-level data, never publish
-alspac_results/
-
 # Data and results
 *.pkl
-*.csv
 *.parquet
 *.npy
 *.npz
 *.json
 *.txt
 *.dat
-*.log
 
 # Figures
 *.png
@@ -27,5 +22,8 @@ alspac_results/
 
 # WOMBAT binary and working directories
 wombat
-wombat_files*/
-bench_spatial/
+wombat_files*/*
+!wombat_files_methpxai/WOMBAT.log
+!wombat_files_methpxai/SumEstimates.out
+!wombat_files_methpxai/Iterates
+!wombat_files_methpxai/wombat.par

@@ -19,12 +19,12 @@ Scripts are run from the repository root. Outputs (csv, png, logs) are written n
 | Paper | Steps |
 |---|---|
 | Simulated population (§3.1) | `python sim.py` → `geno.pkl` |
-| GBLUP benchmark (Fig. 1a) | `python benchmark_GBLUP.py` on each GPU → `bench_GBLUP.csv`; concatenate the runs into `bench_GBLUP_all.csv`; `python analysis_GBLUP.py` |
+| GBLUP benchmark (Fig. 1a) | `python benchmark_GBLUP.py` on each GPU → `bench_GBLUP_A100.csv`, `bench_GBLUP_L40S.csv`; `python analysis_GBLUP.py` |
 | Extreme GBLUP, 10⁶ observations (§3.1) | `python -u extreme_GBLUP.py > extreme_GBLUP.log 2>&1`; `python analysis_extreme_GBLUP.py` |
-| Factor analytic model (Fig. 1b) | `python benchmark_fa.py` → `bench_fa.csv`; concatenate the runs into `bench_fa_all.csv`; `python analysis_fa.py` |
+| Factor analytic model (Fig. 1b) | `python benchmark_fa.py` → `bench_fa_A100.csv`, `bench_fa_L40S.csv`; `python analysis_fa.py` |
 | Vernalization, random regression (Fig. 1c) | `python vernalization.py` |
-| Spatial analysis (Fig. 1d) | `python benchmark_spatial.py`; `Rscript benchmark_spatial.R`; merge both csv files of `bench_spatial/` into `bench_spatial.csv`; `python analysis_spat.py` |
-| Figure 1 panel | `python overview_plot.py` → `panel.png` (needs `bench_GBLUP_all.csv` and `bench_fa_all.csv`) |
+| Spatial analysis (Fig. 1d) | `python benchmark_spatial.py`; `Rscript benchmark_spatial.R`; `python analysis_spat.py` |
+| Figure 1 panel | `python overview_plot.py` → `panel.png` (needs the GBLUP and FA csv files) |
 | ALSPAC longitudinal GWAS | `python alspac.py`, then `python alspac_load.py` to regenerate the figures. Requires access to the ALSPAC data, which are not distributed here. |
 
 `benchmark_pedigree.py` and `kinship_plot.py` are additional analyses that are not in the main text.

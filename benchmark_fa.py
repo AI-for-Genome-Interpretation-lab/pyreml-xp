@@ -33,11 +33,12 @@ q         = len(responses)            # number of traits
 
 CLONE_THRESHOLD = 0.90                # genotypic correlation above which lines are quasi clones
 
-RUN_WOMBAT = False              # WOMBAT side of the bench, off by default
+RUN_WOMBAT = True
 WOMBAT_METHODS = ["pxai"]
 
-RUN_PYREML = False
-DTYPES = ["double"]
+RUN_PYREML = True
+DTYPES_BY_GPU = {"L40S": ["double", "mixed"], "A100": ["double"]}
+DTYPES = next(v for k, v in DTYPES_BY_GPU.items() if k in torch.cuda.get_device_name())
 
 RUN_LEVELED = True                    # manual pipeline, WOMBAT-level stopping rule
 LEVELED_CRITERION = 2 * 0.032223      # WOMBAT's own |delta -2logL| at its last iteration

@@ -19,6 +19,7 @@ torch.set_num_interop_threads(N_THREADS)
 
 from meiosim import Arabidopsis
 from pyreml import MixedModel, Random, Residual, A_genomic
+from ibs import filter_IBS
 
 
 # ===========================================================================
@@ -206,9 +207,7 @@ def panel_vernalization(ax, fig):
 
     # Drop clones and quasi-clones: they inflate the kinship matrix without
     # adding information.
-    Z = pop.genotypes
-    C = (Z @ Z.T) / Z.shape[1]
-    pop.subset(np.where(~(np.triu(C, 1) >= CLONE_THRESHOLD).any(axis=0))[0].tolist())
+    filter_IBS(pop, CLONE_THRESHOLD)
 
     df = pop.phenotypes.melt(
         id_vars="individual", value_vars=FT_COLS,

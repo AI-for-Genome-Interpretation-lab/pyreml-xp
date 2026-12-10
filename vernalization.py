@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 import matplotlib as mpl
 from meiosim import Arabidopsis
 from pyreml import MixedModel, Random, Residual, A_genomic
+from ibs import filter_IBS
 import time
 from scipy import stats
 
@@ -18,9 +19,7 @@ keep = pop.metadata["individual"].isin(pop.phenotypes.loc[ok, "individual"])
 pop.subset(np.where(keep.to_numpy())[0].tolist())
 
 # drop clones and quasi-clones
-Z = pop.genotypes
-C = (Z @ Z.T) / Z.shape[1]
-pop.subset(np.where(~(np.triu(C, 1) >= 0.90).any(axis=0))[0].tolist())
+filter_IBS(pop, 0.90)
 print(f"{pop.genotypes.shape[0]} accessions retained")
 
 # wide -> long, one row per accession x dose

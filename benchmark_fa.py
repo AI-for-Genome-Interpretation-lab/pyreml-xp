@@ -16,7 +16,8 @@ import torch
 torch.set_num_threads(N_THREADS)
 torch.set_num_interop_threads(N_THREADS)
 
-from meiosim import Arabidopsis, MISSING
+from meiosim import Arabidopsis
+from ibs import filter_IBS
 from pyreml import (
     Random,
     Residual,
@@ -395,17 +396,8 @@ pop = pop.subset(np.where(keep)[0].tolist())
 print(pop.genotypes.shape)
 
 # remove clones and quasi clones.
-# The int8 dosage is centered to -1/0/1 and missing calls are turned into NaN. A plain Z @ Z.T on the raw int8 would
-# overflow silently and would count the missing code as a genotype; a masked
-# correlation keeps the 0.90 threshold on the scale it was calibrated for.
-Zc = pop.genotypes.astype(np.float64) - 1.0
-Zc[pop.genotypes == MISSING] = np.nan
-C = np.ma.corrcoef(np.ma.masked_invalid(Zc)).filled(0.0)
-dup = (np.triu(C, 1) >= CLONE_THRESHOLD).any(axis=0)
-pop = pop.subset(np.where(~dup)[0].tolist())
+pop = filter_IBS(pop, CLONE_THRESHOLD)
 print(pop.genotypes.shape)
-
-del Zc, C
 
 # kinship
 K = A_genomic(pop.genotypes - 1, min_MAF=0.05, max_missing=0.1, shrink=True, device="cuda")

@@ -1,0 +1,133 @@
+Shrinkage intensity: 0.01
+Shrinkage intensity: 0.01
+2026-09-09T14:06:41Z
+------------------------------------------------------------
+  platform
+    device                  cuda
+    gpu                     NVIDIA A100 80GB PCIe
+    pyreml                  0.5.0
+    torch                   2.8.0+cu128
+    cuda                    12.8
+------------------------------------------------------------
+  model
+    n obs                   1000000
+    n fixed effects         40
+    n random effects        25000
+    n variance parameters   41
+------------------------------------------------------------
+  solving
+    SMW                     True
+    structured forward      True
+    analytical backward     True
+------------------------------------------------------------
+  OLS - double
+    time                    0.16
+------------------------------------------------------------
+  REML - double
+    time                    261.65
+    convergence             True
+    REML -2logLik           7307039.6753342869
+    absolute tolerance            0.0007307040
+    degenerate              False
+    digits tolerance total  10.00
+    digits machine          15.65
+    digits cancellation     0.00
+    digits roundoff         2.20
+    digits conditionning    0.87
+    n steps total           4
+    n steps adam            0
+------------------------------------------------------------
+  HMME - double
+    time                    9.10
+    REML loss               7307039.6753342859
+------------------------------------------------------------
+wall time      : 279.3 s
+peak allocated : 71.3 GiB
+peak reserved  : 76.2 GiB
+
+fixed effects
+  Intercept                true    88.982   est    89.051
+  C(envt)[T.env_01]        true    15.227   est    15.096
+  C(envt)[T.env_02]        true    25.068   est    25.058
+  C(envt)[T.env_03]        true    10.952   est    10.906
+  C(envt)[T.env_04]        true   -19.655   est   -19.677
+  C(envt)[T.env_05]        true    -7.961   est    -8.113
+  C(envt)[T.env_06]        true    36.803   est    36.783
+  C(envt)[T.env_07]        true    39.305   est    39.220
+  C(envt)[T.env_08]        true    17.394   est    17.349
+  C(envt)[T.env_09]        true    25.046   est    25.001
+  C(envt)[T.env_10]        true    -8.788   est    -8.810
+  C(envt)[T.env_11]        true    26.028   est    25.958
+  C(envt)[T.env_12]        true    24.680   est    24.721
+  C(envt)[T.env_13]        true    36.027   est    35.980
+  C(envt)[T.env_14]        true     8.178   est     8.037
+  C(envt)[T.env_15]        true    -1.920   est    -2.016
+  C(envt)[T.env_16]        true    12.043   est    11.966
+  C(envt)[T.env_17]        true   -11.233   est   -11.194
+  C(envt)[T.env_18]        true    34.907   est    34.761
+  C(envt)[T.env_19]        true    16.554   est    16.344
+  C(envt)[T.env_20]        true   -12.719   est   -12.766
+  C(envt)[T.env_21]        true     6.124   est     5.941
+  C(envt)[T.env_22]        true     9.406   est     9.172
+  C(envt)[T.env_23]        true    10.670   est    10.577
+  C(envt)[T.env_24]        true    -0.651   est    -0.713
+  C(envt)[T.env_25]        true    30.828   est    30.737
+  C(envt)[T.env_26]        true     0.203   est     0.184
+  C(envt)[T.env_27]        true    21.353   est    21.324
+  C(envt)[T.env_28]        true    19.400   est    19.360
+  C(envt)[T.env_29]        true   -11.866   est   -11.918
+  C(envt)[T.env_30]        true    25.727   est    25.649
+  C(envt)[T.env_31]        true    31.558   est    31.528
+  C(envt)[T.env_32]        true    -8.569   est    -8.722
+  C(envt)[T.env_33]        true     6.400   est     6.302
+  C(envt)[T.env_34]        true     8.591   est     8.516
+  C(envt)[T.env_35]        true     5.824   est     5.784
+  C(envt)[T.env_36]        true    13.848   est    13.724
+  C(envt)[T.env_37]        true    -2.807   est    -2.862
+  C(envt)[T.env_38]        true    16.211   est    16.159
+  C(envt)[T.env_39]        true    -2.675   est    -2.684
+
+variance components
+  sigma_g   true    1.000   est    1.031
+  sigma_r0  true   99.000   est   99.365
+  h[env_01] true    1.019   est    1.007
+  h[env_02] true    0.815   est    0.817
+  h[env_03] true    0.742   est    0.748
+  h[env_04] true    1.503   est    1.502
+  h[env_05] true    0.625   est    0.623
+  h[env_06] true    1.137   est    1.118
+  h[env_07] true    1.119   est    1.106
+  h[env_08] true    0.867   est    0.867
+  h[env_09] true    1.462   est    1.438
+  h[env_10] true    0.458   est    0.467
+  h[env_11] true    1.347   est    1.323
+  h[env_12] true    1.148   est    1.134
+  h[env_13] true    1.039   est    1.031
+  h[env_14] true    0.975   est    0.965
+  h[env_15] true    0.311   est    0.306
+  h[env_16] true    0.907   est    0.894
+  h[env_17] true    0.697   est    0.677
+  h[env_18] true    1.673   est    1.661
+  h[env_19] true    1.158   est    1.141
+  h[env_20] true    0.578   est    0.571
+  h[env_21] true    0.633   est    0.633
+  h[env_22] true    1.756   est    1.747
+  h[env_23] true    1.734   est    1.711
+  h[env_24] true    0.669   est    0.668
+  h[env_25] true    0.468   est    0.472
+  h[env_26] true    0.916   est    0.926
+  h[env_27] true    1.163   est    1.165
+  h[env_28] true    0.480   est    0.483
+  h[env_29] true    1.129   est    1.109
+  h[env_30] true    0.584   est    0.587
+  h[env_31] true    0.597   est    0.594
+  h[env_32] true    0.639   est    0.638
+  h[env_33] true    1.287   est    1.279
+  h[env_34] true    2.363   est    2.343
+  h[env_35] true    1.040   est    1.048
+  h[env_36] true    0.795   est    0.806
+  h[env_37] true    0.951   est    0.956
+  h[env_38] true    0.353   est    0.347
+  h[env_39] true    0.613   est    0.617
+
+BLUP accuracy : 0.9549

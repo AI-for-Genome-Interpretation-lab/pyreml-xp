@@ -1,0 +1,89 @@
+ Date 17-08-2026  Time 15:02:50
+"WOMBAT" started        1522970.8      Version 26-05-2025
+    Max. no. of threads to be used set to          64                                                                   
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ Read from command line   : --pxai                                                                                      
+ Read from command line   : wombat.par                                                                                  
+                                                                                                                        
+ WOMBAT 26-05-2025 Maximum no. of threads to be used set to          64                                                 
+                                                                                                                        
+ End of "grouped" data block found                                                                                      
+ Will try to allocate large array: "GGINCORE" next                                                                      
+   ... size required             :       749090. elements                                                               
+   ... individual dimensions     :      374545           2                                                              
+ Date 17-08-2026  Time 15:02:52
+"WOMBAT": Pre-analysis steps completed
+
+ Starting value for variance component exceeds raw variance                                                             
+    trait no.                   1  DTF1                                                                                 
+    random effect no.           0  residual                                                                             
+    "raw" variance     0.999999999998672                                                                                
+    starting value      1.00000000000000                                                                                
+ Proceed with caution if you really mean this                                                                           
+ Starting value for variance component exceeds raw variance                                                             
+    trait no.                   3  DTF3                                                                                 
+    random effect no.           0  residual                                                                             
+    "raw" variance     0.999999999996433                                                                                
+    starting value      1.00000000000000                                                                                
+ Proceed with caution if you really mean this                                                                           
+ Starting value for variance component exceeds raw variance                                                             
+    trait no.                   4  CL                                                                                   
+    random effect no.           0  residual                                                                             
+    "raw" variance     0.999999999998779                                                                                
+    starting value      1.00000000000000                                                                                
+ Proceed with caution if you really mean this                                                                           
+ Starting value for variance component exceeds raw variance                                                             
+    trait no.                   5  Diameter                                                                             
+    random effect no.           0  residual                                                                             
+    "raw" variance     0.999999999996818                                                                                
+    starting value      1.00000000000000                                                                                
+ Proceed with caution if you really mean this                                                                           
+ Starting value for variance component exceeds raw variance                                                             
+    trait no.                   6  Length                                                                               
+    random effect no.           0  residual                                                                             
+    "raw" variance     0.999999999998625                                                                                
+    starting value      1.00000000000000                                                                                
+ Proceed with caution if you really mean this                                                                           
+ Change in automatic settings: Reduced rank REML with GIN relationship matrix                                           
+ --> this used to be available for (PX)EM and derivative-free algorithms only                                           
+ New: Now implemented for AI-REML                                                                                       
+ --> this requires *.matrix or *.chlsky file corresponding to *.gin file (see manual)                                   
+     and can be demanding in RAM required                                                                               
+ To change back to old scenario specify maximisation algorithm explicitly                                               
+                                                                                                                        
+ AI-REML steps chosen for RE with covariance structure GIN fitted at reduced rank                                       
+ but *.matrix or *.chlsky file not found for: "animal"                                                                  
+ Will attempt to generate the *.chlsky file treating GIN matrix as dense                                                
+ WARNING: if matrix is large this may require excessive RAM/take long                                                   
+                                                                                                                        
+                                                                                                                        
+ AI-REML steps chosen for RE with covariance structure GIN fitted at reduced rank                                       
+ but *.matrix or *.chlsky file not found for: "bnimal"                                                                  
+ Will attempt to generate the *.chlsky file treating GIN matrix as dense                                                
+ WARNING: if matrix is large this may require excessive RAM/take long                                                   
+                                                                                                                        
+ Date 17-08-2026  Time 15:02:52
+ Start set-up steps for PX-EM
+ Date 17-08-2026  Time 15:02:52
+ Set-up steps for PX-EM completed
+ Date 17-08-2026  Time 15:02:53
+ Starting (PX-)EM iterates -- log L =  -3402.87255086830     
+ Automatic calculation of *dense* Cholesky factor for GIN matrix                                                        
+ CAUTION: For a large matrix this may need a lot of RAM or be slow                                                      
+  --> specify run option --deraud to enforce "old" method                                                               
+  written out "animal.chlsky" with      374545  elements                                                                
+ Automatic calculation of *dense* Cholesky factor for GIN matrix                                                        
+ CAUTION: For a large matrix this may need a lot of RAM or be slow                                                      
+                                                                                                                        
+  written out "bnimal.chlsky" with      374545  elements                                                                
+ Date 17-08-2026  Time 15:07:31
+ Total time used (secs): CPU =        3828  System =         280
+ Machine used = "x86_64-conda-linux-gnu"
+ "WOMBAT" has finished !
+ 
+ Machine used = "x86_64-conda-linux-gnu"                                                                                

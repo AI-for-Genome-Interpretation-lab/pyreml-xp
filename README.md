@@ -20,9 +20,8 @@ Scripts are run from the repository root. Outputs (csv, png, logs) are written n
 |---|---|
 | Simulated population (§3.1, Suppl. S3.4) | `python sim.py` → `geno.pkl` |
 | Kinship of the F1 hybrids (Fig. S3.F1) | `python kinship_plot.py` |
-| GBLUP benchmark (Fig. 1a, Fig. S4.F1) | `python benchmark_GBLUP.py` on each GPU → `bench_GBLUP.csv`; concatenate the runs into `bench_GBLUP_all.csv`; `python analysis_GBLUP.py` |
+| GBLUP benchmark (Fig. 1a, Fig. S4.F1) | `python benchmark_GBLUP.py` on each GPU → `bench_GBLUP_A100.csv`, `bench_GBLUP_L40S.csv`; `python analysis_GBLUP.py` |
 | Extreme GBLUP, 10⁶ observations (§3.1) | `python -u extreme_GBLUP.py > extreme_GBLUP.log 2>&1`; `python analysis_extreme_GBLUP.py` |
-| Factor analytic model (Fig. 1b, Fig. S4.F2) | `python benchmark_fa.py` → `bench_fa.csv`; concatenate the runs into `bench_fa_all.csv`; `python analysis_fa.py` |
+| Factor analytic model (Fig. 1b, Fig. S4.F2) | `python benchmark_fa.py` → `bench_fa_A100.csv`, `bench_fa_L40S.csv`; `python analysis_fa.py` |
 | Vernalization, random regression (Fig. 1c) | `python vernalization.py` |
 | Spatial analysis (Fig. 1d, Fig. S4.F3, Table S4.T1) | `python benchmark_spatial.py`; `Rscript benchmark_spatial.R`; merge both csv files of `bench_spatial/` into `bench_spatial.csv`; `python analysis_spat.py` |
-| Figure 1 panel | `python overview_plot.py` → `panel.png` (needs `bench_GBLUP_all.csv` and `bench_fa_all.csv`) |

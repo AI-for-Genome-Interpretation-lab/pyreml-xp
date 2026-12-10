@@ -32,7 +32,8 @@ DPI = 300
 FTSIZE = 10
 
 # --- (a) benchmark curves ---------------------------------------------------
-BENCH_GBLUP_FILE = "bench_GBLUP_all.csv"
+BENCH_GBLUP_FILES = ["bench_GBLUP_A100.csv", "bench_GBLUP_L40S.csv"]
+MAX_SIZE = 15_000
 
 DEVICE_RENAME = {
     "NVIDIA RTX 2000 Ada Generation Laptop GPU": "RTX 2000",
@@ -53,7 +54,7 @@ COLOR_OF = {
 }
 
 # --- (b) correlation circle -------------------------------------------------
-BENCH_FA_FILE = "bench_fa_all.csv"
+BENCH_FA_FILES = ["bench_fa_A100.csv", "bench_fa_L40S.csv"]
 
 # Single row of the FA benchmark to display in the circle panel.
 CIRCLE_SELECTION = {
@@ -88,7 +89,8 @@ TRAIT_UNIT = {
 
 def panel_benchmark_time(ax):
     """Wall-clock time of each solver / method / device against problem size."""
-    df = pd.read_csv(BENCH_GBLUP_FILE)
+    df = pd.concat([pd.read_csv(f) for f in BENCH_GBLUP_FILES], ignore_index=True)
+    df = df[df["size"] <= MAX_SIZE]
     df["device"] = df["device"].replace(DEVICE_RENAME)
     df["combo"] = df["solver"] + " - " + df["method"] + " - " + df["device"]
 
@@ -141,7 +143,7 @@ def _parse_traits(x):
 
 def panel_correlation_circle(ax):
     """Trait correlations with the first two factors of the FA decomposition."""
-    df = pd.read_csv(BENCH_FA_FILE)
+    df = pd.concat([pd.read_csv(f) for f in BENCH_FA_FILES], ignore_index=True)
 
     mask = np.ones(len(df), dtype=bool)
     for column, value in CIRCLE_SELECTION.items():
@@ -150,7 +152,7 @@ def panel_correlation_circle(ax):
     selected = df[mask]
     if len(selected) != 1:
         raise ValueError(
-            f"{BENCH_FA_FILE}: {CIRCLE_SELECTION} matches {len(selected)} rows, "
+            f"{BENCH_FA_FILES}: {CIRCLE_SELECTION} matches {len(selected)} rows, "
             "expected exactly 1"
         )
 

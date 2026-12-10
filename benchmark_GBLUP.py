@@ -23,15 +23,19 @@ from pyreml import Random, MixedModel, A_genomic
 
 # %% config
 MOTHER_SEED = 42
-SIZES = range(15_000, 20_001, 1000)
-EM_MAX_SIZE = 5000          # standard EM is only run below this size
+SIZES = range(1000, 15_001, 1000)
 
 SIGMA_G = 10.0
 SIGMA_R = 10.0
 BETA = 100.0
 
+RUN_WOMBAT = True
+WOMBAT_METHODS = ["pxai", "ai", "em"]
+EM_MAX_SIZE = 5000          # standard EM is only run below this size
+
+RUN_PYREML = True
 DEVICES = ["cuda"]
-DTYPES = ["mixed", "double"]
+DTYPES = ["double", "mixed"]
 
 # ---------------------------------------------------------------------------
 # WOMBAT configuration
@@ -253,73 +257,77 @@ for n_sel in SIZES:
     y = df_sel["y"].to_numpy()
 
     # ------------------------------------------------------------------ WOMBAT
-    for meth in ["pxai", "ai"] + (["em"] if n_sel <= EM_MAX_SIZE else []):
-        wombat_reset()
-        wombat_write_inputs(codes, y, Kinv, Klogdet, n_sel, meth)   # OUTSIDE the timer
+    if RUN_WOMBAT:
+        for meth in WOMBAT_METHODS:
+            if meth == "em" and n_sel > EM_MAX_SIZE:
+                continue
+            wombat_reset()
+            wombat_write_inputs(codes, y, Kinv, Klogdet, n_sel, meth)   # OUTSIDE the timer
 
-        elapsed, t0 = wombat_run(meth)                              # timed
-        res = wombat_parse()
+            elapsed, t0 = wombat_run(meth)                              # timed
+            res = wombat_parse()
 
-        row = {
-            "size": n_sel,
-            "solver": "WOMBAT",
-            "method": meth,
-            "device": f"CPU ({N_THREADS})",
-            "conv": res["conv"],
-            "intercept": res["intercept"],
-            "Sa": res["Sa"],
-            "Sr": res["Sr"],
-            "LL": -2.0 * res["logL"],   # -2logL ; additive constant != breedR/pyreml
-            "accuracy": np.corrcoef(res["uhat"], u_sel)[0, 1],
-            "launch": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)),
-            "time": elapsed,
-        }
-        writer.writerow(row)
-        csv_file.flush()
-
-    # ------------------------------------------------------------------ pyreml
-    for device in DEVICES:
-        for dtype in DTYPES:
-
-            t0 = time.time()
-            mod_pyreml = MixedModel.from_dataframe(
-                response  = "y",
-                fixed     = "1",
-                random    = Random(
-                    formula      = "1",
-                    unit         = "individual",
-                    right_hand   = "str",
-                    precision    = Kinv,
-                    logdet_K     = Klogdet,
-                    matrix_index = df_sel["individual"],
-                ),
-                data = df_sel,
-                device = device,
-            ).fit(dtype)
-
-            elapsed = time.time() - t0
-
-            uhat = mod_pyreml.random[0].uhat.cpu().numpy().ravel()
             row = {
                 "size": n_sel,
-                "solver": "pyreml",
-                "method": f"{dtype} - SMW" if mod_pyreml.SMW else f"{dtype}",
-                "device": mod_pyreml._log[0]["gpu"] if device.startswith("cuda") else f"CPU ({N_THREADS})",
-                "conv": mod_pyreml.opti_REML.converged,
-                "intercept": mod_pyreml.estimates["estimate"][0],
-                "Sa": mod_pyreml.random[0].variance["sigma"],
-                "Sr": mod_pyreml.residual.variance["sigma"],
-                "LL": mod_pyreml.neg2loglik,
-                "accuracy": np.corrcoef(uhat, u_sel)[0, 1],
+                "solver": "WOMBAT",
+                "method": meth,
+                "device": f"CPU ({N_THREADS})",
+                "conv": res["conv"],
+                "intercept": res["intercept"],
+                "Sa": res["Sa"],
+                "Sr": res["Sr"],
+                "LL": -2.0 * res["logL"],   # -2logL ; additive constant != breedR/pyreml
+                "accuracy": np.corrcoef(res["uhat"], u_sel)[0, 1],
                 "launch": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)),
                 "time": elapsed,
             }
             writer.writerow(row)
             csv_file.flush()
 
-            del mod_pyreml
-            gc.collect()
-            torch.cuda.empty_cache()
+    # ------------------------------------------------------------------ pyreml
+    if RUN_PYREML:
+        for device in DEVICES:
+            for dtype in DTYPES:
+
+                t0 = time.time()
+                mod_pyreml = MixedModel.from_dataframe(
+                    response  = "y",
+                    fixed     = "1",
+                    random    = Random(
+                        formula      = "1",
+                        unit         = "individual",
+                        right_hand   = "str",
+                        precision    = Kinv,
+                        logdet_K     = Klogdet,
+                        matrix_index = df_sel["individual"],
+                    ),
+                    data = df_sel,
+                    device = device,
+                ).fit(dtype)
+
+                elapsed = time.time() - t0
+
+                uhat = mod_pyreml.random[0].uhat.cpu().numpy().ravel()
+                row = {
+                    "size": n_sel,
+                    "solver": "pyreml",
+                    "method": f"{dtype} - SMW" if mod_pyreml.SMW else f"{dtype}",
+                    "device": mod_pyreml._log[0]["gpu"] if device.startswith("cuda") else f"CPU ({N_THREADS})",
+                    "conv": mod_pyreml.opti_REML.converged,
+                    "intercept": mod_pyreml.estimates["estimate"][0],
+                    "Sa": mod_pyreml.random[0].variance["sigma"],
+                    "Sr": mod_pyreml.residual.variance["sigma"],
+                    "LL": mod_pyreml.neg2loglik,
+                    "accuracy": np.corrcoef(uhat, u_sel)[0, 1],
+                    "launch": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)),
+                    "time": elapsed,
+                }
+                writer.writerow(row)
+                csv_file.flush()
+
+                del mod_pyreml
+                gc.collect()
+                torch.cuda.empty_cache()
 
     del df_sel, Kinv, u_sel
     gc.collect()

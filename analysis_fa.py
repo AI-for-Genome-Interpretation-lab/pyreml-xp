@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 # Configuration
 # ------------------------------------------------------------------
 
-INPUT_FILE = "bench_fa_all.csv"
+INPUT_FILES = ["bench_fa_A100.csv", "bench_fa_L40S.csv"]
 DASHBOARD_FILE = "barplot_loadings.png"
 
 DEVICE_RENAME = {
@@ -75,7 +75,7 @@ def model_label(row):
 # Load
 # ------------------------------------------------------------------
 
-df = pd.read_csv(INPUT_FILE)
+df = pd.concat([pd.read_csv(f) for f in INPUT_FILES], ignore_index=True)
 
 required_columns = {
     "traits", "solver", "method", "device",
@@ -86,7 +86,7 @@ missing_columns = required_columns.difference(df.columns)
 
 if missing_columns:
     raise ValueError(
-        f"{INPUT_FILE}: missing columns: {sorted(missing_columns)}"
+        f"{INPUT_FILES}: missing columns: {sorted(missing_columns)}"
     )
 
 

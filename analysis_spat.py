@@ -6,7 +6,7 @@ from matplotlib.lines import Line2D
 import torch
 from pyreml import Random, Residual, MixedModel
 
-df = pd.read_csv("bench_spatial.csv")
+df = pd.concat([pd.read_csv("bench_spatial/bench_spatial_pyreml.csv"), pd.read_csv("bench_spatial/bench_spatial_spamm.csv")], ignore_index=True)
 df = df[df["trait"] != "Diameter"]
 
 DEVICE_RENAME = {
@@ -110,7 +110,7 @@ plt.show()
 TRAIT = "Diameter"
 
 # %% latex
-bench = pd.read_csv("bench_spatial.csv")
+bench = pd.concat([pd.read_csv("bench_spatial/bench_spatial_pyreml.csv"), pd.read_csv("bench_spatial/bench_spatial_spamm.csv")], ignore_index=True)
 cand = bench[bench["trait"] == TRAIT].set_index("solver")[
     ["rho", "var_spatial", "var_resid"]
 ]

@@ -4,7 +4,8 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 import numpy as np
 
-df = pd.read_csv("bench_GBLUP_all.csv")
+df = pd.concat([pd.read_csv("bench_GBLUP_A100.csv"), pd.read_csv("bench_GBLUP_L40S.csv")], ignore_index=True)
+df = df[df["size"] <= 15_000]
 
 DEVICE_RENAME = {
     "NVIDIA RTX 2000 Ada Generation Laptop GPU": "RTX 2000",

@@ -4,7 +4,7 @@ import pickle
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
-from kinship import kinship
+from pyreml import A_genomic
 
 snp, qtl = pickle.load(open("geno.pkl", "rb"))
 
@@ -13,7 +13,7 @@ starts = snp.subset({"stage": "start"})
 print(f"n F1: {len(starts.metadata)}")
 
 # %%
-K = kinship(starts, min_MAF=0.05, max_missing=0.1, shrink=True)
+K = A_genomic(starts.genotypes - 1, min_MAF=0.05, max_missing=0.1, shrink=True).numpy()
 
 # Order by parental pair so that F1 sharing a founder sit next to each other,
 # otherwise the block structure is invisible whatever the colour scale.

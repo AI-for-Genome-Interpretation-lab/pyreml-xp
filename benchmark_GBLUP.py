@@ -19,8 +19,7 @@ from copy import deepcopy
 torch.set_num_threads(N_THREADS)
 torch.set_num_interop_threads(N_THREADS)
 
-from pyreml import Random, MixedModel
-from kinship import kinship
+from pyreml import Random, MixedModel, A_genomic
 
 # %% config
 MOTHER_SEED = 42
@@ -214,7 +213,7 @@ def build_data(n):
     qtl = deepcopy(QTL).subset(sel)
 
     # simulated genetic values, from the QTL kinship of the selected lines
-    K_qtl = kinship(qtl, min_MAF=0.0, max_missing=0.0, shrink=True)
+    K_qtl = A_genomic(qtl.genotypes - 1, min_MAF=0.0, max_missing=0.0, shrink=True, device="cuda").cpu().numpy()
     Lk = np.linalg.cholesky(K_qtl)
     z = rng.normal(size=n)
     u = z @ Lk.T * np.sqrt(SIGMA_G)
@@ -223,7 +222,7 @@ def build_data(n):
     df["y"] = BETA + u + rng.normal(scale=np.sqrt(SIGMA_R), size=n)
 
     # marker kinship of the same lines: what the solvers actually get
-    K_snp = kinship(snp, min_MAF=0.05, max_missing=0.1, shrink=True)
+    K_snp = A_genomic(snp.genotypes - 1, min_MAF=0.05, max_missing=0.1, shrink=True, device="cuda").cpu().numpy()
     Kinv = np.linalg.inv(K_snp)                 # <-- OUTSIDE the timer
     Klogdet = np.linalg.slogdet(K_snp)[1]       # <-- OUTSIDE the timer
 

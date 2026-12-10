@@ -6,9 +6,6 @@ __pycache__/
 # Notebooks (outputs may contain data)
 *.ipynb
 
-# ALSPAC outputs: individual-level data, never publish
-alspac_results/
-
 # Data and results
 *.pkl
 *.csv

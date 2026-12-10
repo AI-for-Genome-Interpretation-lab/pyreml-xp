@@ -31,7 +31,7 @@ df["weeks"] = df["dose"].str.extract(r"FT_(\d+)W").astype(float)
 print(df.groupby("weeks")["FT"].agg(["count", "mean", "max"]))
 
 # %% kinship
-K = A_genomic(pop.genotypes, min_MAF=0.05, max_missing=0.1, shrink=True)
+K = A_genomic(pop.genotypes - 1, min_MAF=0.05, max_missing=0.1, shrink=True).numpy()
 Kinv = np.linalg.inv(K)
 Klogdet = np.linalg.slogdet(K)[1]
 

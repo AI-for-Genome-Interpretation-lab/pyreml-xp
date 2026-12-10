@@ -21,8 +21,8 @@ from pyreml import (
     Random,
     Residual,
     MixedModel,
+    A_genomic,
 )
-from kinship import kinship
 
 # ---------------------------------------------------------------------------
 # CONFIG  (everything depends on this)
@@ -395,8 +395,7 @@ pop = pop.subset(np.where(keep)[0].tolist())
 print(pop.genotypes.shape)
 
 # remove clones and quasi clones.
-# Same recoding as the kinship helper: the int8 dosage is centered to -1/0/1
-# and missing calls are turned into NaN. A plain Z @ Z.T on the raw int8 would
+# The int8 dosage is centered to -1/0/1 and missing calls are turned into NaN. A plain Z @ Z.T on the raw int8 would
 # overflow silently and would count the missing code as a genotype; a masked
 # correlation keeps the 0.90 threshold on the scale it was calibrated for.
 Zc = pop.genotypes.astype(np.float64) - 1.0
@@ -409,11 +408,10 @@ print(pop.genotypes.shape)
 del Zc, C
 
 # kinship
-K = kinship(pop, min_MAF=0.05, max_missing=0.1, shrink=True)
+K = A_genomic(pop.genotypes - 1, min_MAF=0.05, max_missing=0.1, shrink=True, device="cuda")
 
-Kt = torch.as_tensor(K, dtype=torch.double, device="cuda")
-Kinv = torch.linalg.inv(Kt)               # <-- OUTSIDE the timer
-Klogdet = torch.linalg.slogdet(Kt)[1]     # <-- OUTSIDE the timer
+Kinv = torch.linalg.inv(K)               # <-- OUTSIDE the timer
+Klogdet = torch.linalg.slogdet(K)[1]     # <-- OUTSIDE the timer
 Kinv = Kinv.cpu().numpy()
 Klogdet = Klogdet.cpu().item()
 

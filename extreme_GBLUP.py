@@ -23,8 +23,7 @@ import torch
 torch.set_num_threads(N_THREADS)
 torch.set_num_interop_threads(N_THREADS)
 
-from pyreml import Random, Residual, MixedModel
-from kinship import kinship
+from pyreml import Random, Residual, MixedModel, A_genomic
 
 # %% config
 MOTHER_SEED = 42
@@ -90,14 +89,14 @@ def build_data(n_ind, n_env):
     qtl = deepcopy(QTL).subset(sel)
 
     # simulated genetic values, from the QTL kinship of the selected lines
-    K_qtl = kinship(qtl, min_MAF=0.0, max_missing=0.0, shrink=True)
+    K_qtl = A_genomic(qtl.genotypes - 1, min_MAF=0.0, max_missing=0.0, shrink=True, device=DEVICE).cpu().numpy()
     Lk = np.linalg.cholesky(K_qtl)
     u = (rng.normal(size=n_ind) @ Lk.T) * np.sqrt(SIGMA_G)
     del K_qtl, Lk
 
     # marker kinship of the same lines: what the solver actually gets.
     # Inverted here, outside the fit, and passed as a precision.
-    K_snp = kinship(snp, min_MAF=0.05, max_missing=0.1, shrink=True)
+    K_snp = A_genomic(snp.genotypes - 1, min_MAF=0.05, max_missing=0.1, shrink=True, device=DEVICE).cpu().numpy()
     Kinv = np.linalg.inv(K_snp)
     Klogdet = np.linalg.slogdet(K_snp)[1]
     del K_snp

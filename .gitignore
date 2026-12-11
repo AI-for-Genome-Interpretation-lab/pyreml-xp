@@ -14,9 +14,6 @@ __pycache__/
 *.json
 *.txt
 *.dat
-
-# Figures
-*.png
 *.pdf
 *.svg
 

@@ -10,8 +10,8 @@ from pyreml.Optimizer import OptiMix
 
 MOTHER_SEED = 42
 # nested factors, total number of levels; each one nests in the previous
-LEVELS = {"big": 3, "mid": 15, "small": 60}
-OBS = 3                       # observations per level of the finest factor
+LEVELS = {"big": 3, "mid": 30, "small": 300}
+OBS = 5                       # observations per level of the finest factor
 N = LEVELS["small"] * OBS
 N_REP = 10
 H2 = [0.03, 0.1, 0.3]
